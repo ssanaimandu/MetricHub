@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  metrichub:
+    build: .
+    container_name: metrichub
+    ports:
+      - "8080:8080"
+    volumes:
+      - metrichub-data:/app/data
+    environment:
+      - METRICHUB_DEBUG=false
+      - METRICHUB_ADMIN_PASSWORD=admin
+    restart: unless-stopped
+    healthcheck:
+      test: [ "CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/api/health')" ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  metrichub-data:

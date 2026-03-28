@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MetricHub — Dashboard container application for DBMS, REST API, and Exporter data visualization">
+  <title>MetricHub</title>
+  <link rel="stylesheet" href="/static/css/index.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div id="app" class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="/" class="sidebar-logo" data-link>
+          <div class="sidebar-logo-icon">M</div>
+          <span class="sidebar-logo-text">MetricHub</span>
+        </a>
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <a href="/" class="nav-item active" data-link>
+          <span class="nav-icon">📊</span> Home
+        </a>
+        <a href="/settings" class="nav-item" data-link>
+          <span class="nav-icon">⚙️</span> Settings
+        </a>
+        <a href="/dashboards/new" class="nav-item" data-link>
+          <span class="nav-icon">➕</span> New Dashboard
+        </a>
+        <div id="dashboard-nav-list" style="margin-top: 8px;"></div>
+      </nav>
+      <div class="sidebar-footer">
+        MetricHub v1.0.0
+      </div>
+    </aside>
+
+    <!-- Main content area -->
+    <main class="main-content">
+      <div id="page-container"></div>
+    </main>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Modal overlay -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="modal-content"></div>
+  </div>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/utils.js"></script>
+  <script src="/static/js/widgets.js"></script>
+  <script src="/static/js/pages/home.js"></script>
+  <script src="/static/js/pages/settings.js"></script>
+  <script src="/static/js/pages/dashboard-editor.js"></script>
+  <script src="/static/js/pages/dashboard-view.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
